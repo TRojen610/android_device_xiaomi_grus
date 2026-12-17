@@ -413,3 +413,8 @@ PRODUCT_PACKAGES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/grus/grus-vendor.mk)
+
+# Bring-up: ADB without authorization prompt from early boot (userdebug only)
+ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0 persist.sys.usb.config=adb
+endif
