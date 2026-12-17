@@ -433,3 +433,8 @@ endif
 # Graphics: the sdm845 display stack only provides IMapper 2.x/3.0, which
 # libui drops on API 36+ unless built with LEGACY_GRALLOC.
 $(call soong_config_set_bool,libui,legacy_gralloc,true)
+
+# ION: Android 17's libion is a stub (ion_open() returns -1) unless built
+# with legacy_impl. This 4.9 kernel has ION and no DMA-BUF heaps; the camera
+# HAL and adsprpcd need real ION.
+$(call soong_config_set_bool,libion,legacy_impl,true)
