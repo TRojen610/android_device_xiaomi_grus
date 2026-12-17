@@ -440,8 +440,5 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Camera: LineageOS 23.2 build of the camera provider wrapper (see camera-a16/camera-a16.rc)
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/camera-a16/camera.provider-a16:$(TARGET_COPY_OUT_VENDOR)/bin/hw/camera.provider-a16 \
-    $(LOCAL_PATH)/camera-a16/camera.device-impl-a16.so:$(TARGET_COPY_OUT_VENDOR)/lib/camera.device-impl-a16.so \
-    $(LOCAL_PATH)/camera-a16/libcamera_metadata-a16.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcamera_metadata-a16.so \
-    $(LOCAL_PATH)/camera-a16/camera-a16.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/zz-camera-a16.rc
+PRODUCT_PACKAGES += \
+    camera.provider-a16

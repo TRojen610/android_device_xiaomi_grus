@@ -1,0 +1,30 @@
+// LineageOS 23.2 (Android 16) build of the camera provider wrapper.
+cc_prebuilt_library_shared {
+    name: "libcamera_metadata-a16",
+    srcs: ["libcamera_metadata-a16.so"],
+    vendor: true,
+    compile_multilib: "32",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "camera.device-impl-a16",
+    srcs: ["camera.device-impl-a16.so"],
+    vendor: true,
+    compile_multilib: "32",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_binary {
+    name: "camera.provider-a16",
+    srcs: ["camera.provider-a16"],
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "32",
+    check_elf_files: false,
+    strip: { none: true },
+    init_rc: ["camera-a16.rc"],
+    required: ["camera.device-impl-a16", "libcamera_metadata-a16"],
+}
