@@ -170,5 +170,3 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 # Inherit from the proprietary version
 include vendor/xiaomi/grus/BoardConfigVendor.mk
 
-# Camera: Android 16 builds of vendor libraries for the camera provider (camera-a16/lib)
-BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true

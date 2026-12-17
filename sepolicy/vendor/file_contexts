@@ -69,4 +69,3 @@
 # Android 17 dropped /dev/ion from the platform file_contexts
 /dev/ion                                        u:object_r:ion_device:s0
 
-/vendor/bin/hw/camera\.provider-a16    u:object_r:hal_camera_default_exec:s0

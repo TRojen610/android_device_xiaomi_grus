@@ -439,16 +439,7 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 # HAL and adsprpcd need real ION.
 $(call soong_config_set_bool,libion,legacy_impl,true)
 
-# Camera: LineageOS 23.2 build of the camera provider wrapper (see camera-a16/camera-a16.rc)
-PRODUCT_PACKAGES += \
-    camera.provider-a16
-PRODUCT_COPY_FILES += \
-    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/camera-a16/lib/*.so)),$(LOCAL_PATH)/camera-a16/lib/$(f):$(TARGET_COPY_OUT_VENDOR)/lib/camera-a16/$(f))
-
 # Bring-up: PRODUCT_ADB_KEYS is purged by the release config, so install the
 # PC key directly (recovery adbd reads /adb_keys).
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
-# libhardware in camera-a16/lib is patched to load HAL modules from /vendor/lib/h6
-PRODUCT_COPY_FILES += \
-    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/camera-a16/hw/*.so)),$(LOCAL_PATH)/camera-a16/hw/$(f):$(TARGET_COPY_OUT_VENDOR)/lib/h6/$(f))
