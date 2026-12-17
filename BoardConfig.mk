@@ -169,3 +169,4 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Inherit from the proprietary version
 include vendor/xiaomi/grus/BoardConfigVendor.mk
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/camera-a16/etc/android.hardware.camera.provider-service.lineage.xml
