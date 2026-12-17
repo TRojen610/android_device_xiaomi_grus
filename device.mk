@@ -442,3 +442,5 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # Camera: LineageOS 23.2 build of the camera provider wrapper (see camera-a16/camera-a16.rc)
 PRODUCT_PACKAGES += \
     camera.provider-a16
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/camera-a16/lib/*.so)),$(LOCAL_PATH)/camera-a16/lib/$(f):$(TARGET_COPY_OUT_VENDOR)/lib/camera-a16/$(f))

@@ -10,3 +10,6 @@ service vendor.camera.provider /vendor/bin/hw/camera.provider-a16
     ioprio rt 4
     capabilities SYS_NICE
     task_profiles CameraServiceCapacity MaxPerformance
+    # Experiment: prefer the Android 16 builds of the vendor libraries
+    # CamX links against.
+    setenv LD_LIBRARY_PATH /vendor/lib/camera-a16
