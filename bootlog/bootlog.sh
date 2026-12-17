@@ -13,6 +13,8 @@ cat /proc/cmdline > $D/cmdline.txt 2>/dev/null
 sync
 # stream the kernel log continuously so the last lines before a reset are kept
 cat /proc/kmsg > $D/kmsg.txt 2>&1 &
+# flush very often during early boot so the last lines before a hard reset reach the disk
+( j=0; while [ $j -lt 600 ]; do sync; sleep 0.1; j=$((j+1)); done ) &
 i=0
 while [ $i -lt 600 ]; do
     sync
