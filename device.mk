@@ -449,3 +449,6 @@ PRODUCT_COPY_FILES += \
 # PC key directly (recovery adbd reads /adb_keys).
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
+# libhardware in camera-a16/lib is patched to load HAL modules from /vendor/lib/h6
+PRODUCT_COPY_FILES += \
+    $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/camera-a16/hw/*.so)),$(LOCAL_PATH)/camera-a16/hw/$(f):$(TARGET_COPY_OUT_VENDOR)/lib/h6/$(f))
