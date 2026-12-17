@@ -358,6 +358,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/google/interfaces \
+    hardware/qcom-caf/thermal-legacy-um \
     hardware/google/pixel \
     hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
@@ -443,3 +444,6 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 # PC key directly (recovery adbd reads /adb_keys).
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
+
+# Thermal
+PRODUCT_PACKAGES += \n    android.hardware.thermal-service.qti
