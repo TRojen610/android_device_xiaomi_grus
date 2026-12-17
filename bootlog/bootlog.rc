@@ -1,0 +1,9 @@
+service grus_bootlog /vendor/bin/bootlog.sh
+    user root
+    group root log
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on post-fs
+    start grus_bootlog
