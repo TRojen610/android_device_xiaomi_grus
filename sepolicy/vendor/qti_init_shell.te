@@ -15,3 +15,6 @@ allow qti_init_shell self:capability kill;
 
 allow qti_init_shell proc_watermark_scale_factor:file rw_file_perms;
 allow qti_init_shell sensors_vendor_data_file:dir r_dir_perms;
+
+allow qti_init_shell proc_sched:file rw_file_perms;
+set_prop(qti_init_shell, vendor_grus_soc_prop)

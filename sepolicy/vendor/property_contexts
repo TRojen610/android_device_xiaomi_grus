@@ -50,3 +50,5 @@ sys.thermal.               u:object_r:thermal_engine_prop:s0
 
 # VendorInit
 persist.ppd.fde.           u:object_r:exported_default_prop:s0
+ro.vendor.qti.soc_         u:object_r:vendor_grus_soc_prop:s0
+ro.qc.sdk.audio.           u:object_r:vendor_grus_qc_audio_prop:s0

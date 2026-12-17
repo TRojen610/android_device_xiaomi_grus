@@ -68,3 +68,4 @@
 
 # Android 17 dropped /dev/ion from the platform file_contexts
 /dev/ion                                        u:object_r:ion_device:s0
+/vendor/bin/init\.qti\.qcv\.sh   u:object_r:qti_init_shell_exec:s0

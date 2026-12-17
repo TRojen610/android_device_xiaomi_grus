@@ -25,3 +25,5 @@ userdebug_or_eng(`
 allow hal_camera_default sensors_prop:file read;
 
 dontaudit hal_camera_default property_type:file { getattr open };
+
+dontaudit hal_camera_default { lmkd_prop next_boot_prop }:file read;
