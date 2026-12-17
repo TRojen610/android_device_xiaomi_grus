@@ -68,5 +68,3 @@
 
 # Android 17 dropped /dev/ion from the platform file_contexts
 /dev/ion                                        u:object_r:ion_device:s0
-
-/vendor/bin/hw/android\.hardware\.thermal-service\.qti   u:object_r:hal_thermal_default_exec:s0
