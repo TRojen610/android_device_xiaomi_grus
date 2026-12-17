@@ -417,6 +417,8 @@ $(call inherit-product, vendor/xiaomi/grus/grus-vendor.mk)
 # Bring-up: ADB without authorization prompt from early boot (userdebug only)
 ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0 persist.sys.usb.config=adb
+# Bring-up: trust the build host adb key (/adb_keys -> /product/etc/security/adb_keys)
+PRODUCT_ADB_KEYS := $(LOCAL_PATH)/bootlog/adb_keys
 endif
 
 # Bring-up boot logger (userdebug only)
