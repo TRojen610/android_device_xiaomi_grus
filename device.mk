@@ -448,5 +448,4 @@ PRODUCT_COPY_FILES += \
 # Bring-up: PRODUCT_ADB_KEYS is purged by the release config, so install the
 # PC key directly (recovery adbd reads /adb_keys).
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys \
-    $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_PRODUCT)/etc/security/adb_keys
+    $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
