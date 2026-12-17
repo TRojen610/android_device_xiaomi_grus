@@ -1,7 +1,7 @@
 # grus: run the LineageOS 23.2 (Android 16) build of the camera provider
 # wrapper. The Android 17 build aborts with "stack corruption detected"
 # right after CamX ConfigureStreams.
-service vendor.camera.provider /vendor/bin/hw/camera.provider-a16
+service vendor.camera.provider /vendor/bin/hw/android.hardware.camera.provider-service_32.lineage
     override
     interface aidl android.hardware.camera.provider.ICameraProvider/internal/0
     class hal
@@ -12,4 +12,3 @@ service vendor.camera.provider /vendor/bin/hw/camera.provider-a16
     task_profiles CameraServiceCapacity MaxPerformance
     # Experiment: prefer the Android 16 builds of the vendor libraries
     # CamX links against.
-    setenv LD_LIBRARY_PATH /vendor/lib/camera-a16
