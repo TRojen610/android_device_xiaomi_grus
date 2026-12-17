@@ -65,3 +65,6 @@
 # Sockets
 /dev/socket/audio_hw_socket                   u:object_r:audio_socket:s0
 /dev/socket/gps                               u:object_r:gps_socket:s0
+
+# Android 17 dropped /dev/ion from the platform file_contexts
+/dev/ion                                        u:object_r:ion_device:s0
