@@ -438,3 +438,17 @@ $(call soong_config_set_bool,libui,legacy_gralloc,true)
 # with legacy_impl. This 4.9 kernel has ION and no DMA-BUF heaps; the camera
 # HAL and adsprpcd need real ION.
 $(call soong_config_set_bool,libion,legacy_impl,true)
+
+# Camera: use the LineageOS 23.2 (Android 16) build of the AIDL camera
+# provider wrapper. The Android 17 build of the same source aborts with
+# "stack corruption detected" right after CamX ConfigureStreams.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/camera-a16/bin/android.hardware.camera.provider-service_32.lineage:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.camera.provider-service_32.lineage \
+    $(LOCAL_PATH)/camera-a16/etc/android.hardware.camera.provider-service_32.lineage.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.camera.provider-service_32.lineage.rc \
+    $(LOCAL_PATH)/camera-a16/etc/android.hardware.camera.provider-service.lineage.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.camera.provider-service.lineage.xml \
+    $(LOCAL_PATH)/camera-a16/lib/camera.device-impl.lineage.so:$(TARGET_COPY_OUT_VENDOR)/lib/camera.device-impl.lineage.so \
+    $(LOCAL_PATH)/camera-a16/lib/libcamera_metadata.so:$(TARGET_COPY_OUT_VENDOR)/lib/libcamera_metadata.so \
+    $(LOCAL_PATH)/camera-a16/lib/android.hardware.camera.common-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.camera.common-V1-ndk.so \
+    $(LOCAL_PATH)/camera-a16/lib/android.hardware.camera.device-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.camera.device-V1-ndk.so \
+    $(LOCAL_PATH)/camera-a16/lib/android.hardware.camera.metadata-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.camera.metadata-V1-ndk.so \
+    $(LOCAL_PATH)/camera-a16/lib/android.hardware.camera.provider-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib/android.hardware.camera.provider-V1-ndk.so
