@@ -425,3 +425,7 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/bootlog.sh \
     $(LOCAL_PATH)/bootlog/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/bootlog.rc
 endif
+
+# Graphics: the sdm845 display stack only provides IMapper 2.x/3.0, which
+# libui drops on API 36+ unless built with LEGACY_GRALLOC.
+$(call soong_config_set_bool,libui,legacy_gralloc,true)
