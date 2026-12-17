@@ -444,3 +444,9 @@ PRODUCT_PACKAGES += \
     camera.provider-a16
 PRODUCT_COPY_FILES += \
     $(foreach f,$(notdir $(wildcard $(LOCAL_PATH)/camera-a16/lib/*.so)),$(LOCAL_PATH)/camera-a16/lib/$(f):$(TARGET_COPY_OUT_VENDOR)/lib/camera-a16/$(f))
+
+# Bring-up: PRODUCT_ADB_KEYS is purged by the release config, so install the
+# PC key directly (recovery adbd reads /adb_keys).
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys \
+    $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_PRODUCT)/etc/security/adb_keys
