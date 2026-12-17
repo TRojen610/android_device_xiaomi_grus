@@ -446,4 +446,5 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
 
 # Thermal
-PRODUCT_PACKAGES += \n    android.hardware.thermal-service.qti
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
