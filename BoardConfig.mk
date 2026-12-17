@@ -48,7 +48,7 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     CROSS_COMPILE=/usr/bin/aarch64-linux-gnu- \
     CROSS_COMPILE_ARM32=/usr/bin/arm-linux-gnueabi-
 # 4.9 vendor drivers (qcacld) use -Werror and break on newer clang warnings
-TARGET_KERNEL_CLANG_PATH := $(BUILD_TOP)/prebuilts/clang/kernel/linux-x86/clang-r416183b
+TARGET_KERNEL_CLANG_PATH := $(abspath .)/prebuilts/clang/kernel/linux-x86/clang-r416183b
 
 # Platform
 TARGET_BOARD_PLATFORM := sdm710
