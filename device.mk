@@ -139,7 +139,8 @@ PRODUCT_PACKAGES += \
     audio.bluetooth.default
 
 # Camera
-PRODUCT_PACKAGES +=
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider-service_32.lineage
 
 # Common init scripts
 PRODUCT_PACKAGES += \
