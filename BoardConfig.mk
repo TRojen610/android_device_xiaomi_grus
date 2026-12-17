@@ -41,6 +41,10 @@ BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/xiaomi/sdm710
 TARGET_KERNEL_CONFIG := grus_defconfig
+# lineage-24.0 builds kernels with LLVM only and no longer passes a 32-bit
+# prefix; 4.9's compat vDSO refuses to build without one (clang does the
+# compile, host arm-linux-gnueabi binutils are only used for the prefix/ld).
+TARGET_KERNEL_ADDITIONAL_FLAGS += CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
 # Platform
 TARGET_BOARD_PLATFORM := sdm710
