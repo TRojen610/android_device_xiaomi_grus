@@ -28,3 +28,19 @@ cc_prebuilt_binary {
     init_rc: ["camera-a16.rc"],
     required: ["camera.device-impl-a16", "libcamera_metadata-a16"],
 }
+
+// The patched libhardware looks for HAL modules in /vendor/lib/h6; point the
+// camera modules back at the copies CamX itself loads from /vendor/lib/hw.
+install_symlink {
+    name: "camera-a16-h6-camera.qcom",
+    vendor: true,
+    installed_location: "lib/h6/camera.qcom.so",
+    symlink_target: "/vendor/lib/hw/camera.qcom.so",
+}
+
+install_symlink {
+    name: "camera-a16-h6-chi.override",
+    vendor: true,
+    installed_location: "lib/h6/com.qti.chi.override.so",
+    symlink_target: "/vendor/lib/hw/com.qti.chi.override.so",
+}
