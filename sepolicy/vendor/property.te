@@ -7,5 +7,5 @@ vendor_internal_prop(vendor_dpps_prop)
 
 vendor_public_prop(vendor_fp_prop)
 
-vendor_internal_prop(vendor_grus_soc_prop)
+vendor_public_prop(vendor_grus_soc_prop)
 vendor_public_prop(vendor_grus_qc_audio_prop)
