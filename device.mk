@@ -417,15 +417,15 @@ PRODUCT_PACKAGES += \
 # Inherit the proprietary files
 $(call inherit-product, vendor/xiaomi/grus/grus-vendor.mk)
 
-# Bring-up: ADB without authorization prompt from early boot (userdebug only)
-ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+# Bring-up: ADB without authorization prompt from early boot (GRUS_BRINGUP=true only)
+ifeq ($(GRUS_BRINGUP),true)
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.adb.secure=0 persist.sys.usb.config=adb
 # Bring-up: trust the build host adb key (/adb_keys -> /product/etc/security/adb_keys)
 PRODUCT_ADB_KEYS := $(LOCAL_PATH)/bootlog/adb_keys
 endif
 
-# Bring-up boot logger (userdebug only)
-ifneq ($(filter userdebug eng,$(TARGET_BUILD_VARIANT)),)
+# Bring-up boot logger (GRUS_BRINGUP=true only)
+ifeq ($(GRUS_BRINGUP),true)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/bootlog.sh:$(TARGET_COPY_OUT_VENDOR)/bin/bootlog.sh \
     $(LOCAL_PATH)/bootlog/bootlog.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/bootlog.rc
@@ -442,8 +442,10 @@ $(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Bring-up: PRODUCT_ADB_KEYS is purged by the release config, so install the
 # PC key directly (recovery adbd reads /adb_keys).
+ifeq ($(GRUS_BRINGUP),true)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/bootlog/adb_keys:$(TARGET_COPY_OUT_RECOVERY)/root/adb_keys
+endif
 
 # Thermal
 PRODUCT_PACKAGES += \
