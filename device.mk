@@ -454,3 +454,8 @@ PRODUCT_PACKAGES += \
 # OTA updates (Updater app)
 PRODUCT_PRODUCT_PROPERTIES += \
     lineage.updater.uri=https://raw.githubusercontent.com/TRojen610/android_ota_grus/main/{device}.json
+
+# System-owned properties (vendor init cannot set these when enforcing)
+PRODUCT_PRODUCT_PROPERTIES += \
+    bootreceiver.enable=0 \
+    ro.se.type=HCE,UICC
