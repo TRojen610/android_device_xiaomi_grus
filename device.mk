@@ -450,3 +450,7 @@ endif
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.qti
+
+# OTA updates (Updater app)
+PRODUCT_PRODUCT_PROPERTIES += \
+    lineage.updater.uri=https://raw.githubusercontent.com/TRojen610/android_ota_grus/main/{device}.json

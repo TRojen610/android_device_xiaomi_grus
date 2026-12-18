@@ -35,7 +35,10 @@ BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xA900
 BOARD_KERNEL_CMDLINE += androidboot.boot_devices=soc/1d84000.ufshc
 # Bring-up (GRUS_BRINGUP=true only)
 ifeq ($(GRUS_BRINGUP),true)
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive printk.devkmsg=on
+BOARD_KERNEL_CMDLINE += printk.devkmsg=on
+ifneq ($(GRUS_ENFORCING),true)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 endif
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
